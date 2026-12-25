@@ -16,15 +16,17 @@
 </head>
 <body>
 <p class="lang"><a href="ja.html">日本語</a></p>
-<h1>Privacy Policy — Callsign (working title)</h1>
-<p>Effective date: 5 December 2026</p>
+<h1>Privacy Policy — Callsign</h1>
+<p>Effective date: 25 December 2026</p>
 
-<p>Callsign (“the app”) helps you study for the US amateur radio license exams with the public question
+<p>Callsign (“the app”), published by Small Batch Apps, helps you study for the US amateur radio license exams with the public question
 pools. This policy explains what data the app handles and what leaves your device.</p>
 
-<h2>1. Your study progress stays on your device</h2>
+<h2>1. Your answers and study records themselves stay on your device</h2>
 <p>Your answers, study progress, practice exam results, QSL cards and settings (license class, planned exam
-date, daily reminder time) are stored only on your device. The app has no server and never uploads them.
+date, daily reminder time) are saved on your device. The app has no server, and the answers and the records
+themselves are never uploaded. The app does send coarse usage statistics, and some of them are drawn from these
+records and settings, such as whether a practice exam was passed. Section 2 lists them.
 On Android the app’s data is excluded from Google device backups. On iPhone it may be included in your own
 iCloud or computer backup, depending on your iOS settings; we cannot access those backups.</p>
 <p><strong>Backup file you export.</strong> If you choose Settings → Export backup, the app writes your study
@@ -38,11 +40,22 @@ notification service. No push server is involved and no data is sent to schedule
 <table>
   <tr><th>Provider</th><th>Purpose</th><th>Data</th></tr>
   <tr><td>Google Firebase Crashlytics</td><td>Find and fix crashes</td>
-      <td>Crash reports (error type and code location), device model, OS and app version, and a random installation identifier. Never your answers, question text or study history.</td></tr>
+      <td>Reports of crashes and of errors the app recovered from (such as the error type and code location), a note that the app was started (to work out how often it runs without a crash), device model, OS and app version, and a random installation identifier. A report can include the usage events recorded shortly before it (see Firebase Analytics below). Never your answers, question text or the study records themselves.</td></tr>
   <tr><td>Google Firebase Analytics</td><td>Understand which features are used, to improve the app</td>
-      <td>Usage events (for example “a study session finished”, with coarse ranges such as the share of correct answers or the session length, or “the purchase screen was shown”), a random app-instance identifier, device and OS information, and approximate country derived from the IP address. Never your answers, question text, which questions you saw, or your exam date. Advertising IDs are not collected and ad personalization is off.</td></tr>
+      <td>Usage events. Study scores, counts and times are sent only as ranges:
+      <ul>
+        <li>Setup finished: the license class you chose, and whether you set an exam date (not the date).</li>
+        <li>Study session started: the question pool, whether it covers all regions open to you or one region (not which one), and ranges for how many of its questions are due for review and how many are new.</li>
+        <li>Study session finished: the question pool, and ranges for the share of correct answers, the best run of correct answers and the session length.</li>
+        <li>Station on the air for the first time: the question pool, the code of its region on the app’s map (an exam topic such as T1, not your location), and a range for the days since you installed the app.</li>
+        <li>Practice exam submitted: the question pool, whether you passed, your score range, and the range of your Readiness estimate when the exam started.</li>
+        <li>App opened from the daily reminder.</li>
+        <li>Free limit reached (which one), purchase screen shown (and from where), Pro bought (which product) or restored.</li>
+        <li>Events that Firebase records by itself, such as the first launch, and when and how long the app is used.</li>
+      </ul>
+      Also a random app-instance identifier, device and OS information, and approximate country derived from the IP address. Never your answers, question text, which questions you saw, or your exam date. Advertising IDs are not collected and ad personalization is off.</td></tr>
   <tr><td>RevenueCat</td><td>Process and restore the optional Pro purchase</td>
-      <td>Purchase and transaction history, a random app user identifier, device and store information. Payment is handled by Apple or Google; the app never sees your payment details.</td></tr>
+      <td>Purchase and transaction history, a random app user identifier, device and store information, and on iPhone Apple’s identifier for vendor (IDFV, not an advertising ID). The app contacts RevenueCat when it starts, also if you never buy Pro, to check whether Pro is active. Payment is handled by Apple or Google; the app never sees your payment details.</td></tr>
 </table>
 <p>Crash reports and usage events are sent only from release versions of the app. These providers process
 the data on our behalf under their own privacy policies:
@@ -72,6 +85,7 @@ the providers where needed.</p>
 <p>We will update this page if the app’s data practices change, and revise the effective date above.</p>
 
 <h2>7. Contact</h2>
-<p>Questions about this policy: <a href="https://github.com/j-pharos/ham-exam-privacy/issues">open an issue on GitHub</a>.</p>
+<p>Questions about this policy: email us at j.pharos1990@gmail.com.
+See also the <a href="support/index.html">support page</a>.</p>
 </body>
 </html>
